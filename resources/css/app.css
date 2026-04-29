@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* base hidden state */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+/* when visible */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.filter-btn {
+    @apply px-5 py-2 rounded-full border border-gray-300 text-sm font-medium transition;
+}
+
+.filter-btn:hover {
+    @apply bg-primary text-white border-primary;
+}
+
+.filter-btn.active {
+    @apply bg-secondary text-white border-secondary;
+}
+
+.gallery-item {
+    transition: all 0.35s ease;
+    will-change: transform, opacity;
+}
+
+.gallery-hide {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+.gallery-show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.modal-img {
+    transition:
+        filter 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.modal-loading {
+    filter: blur(20px);
+    opacity: 0.6;
+}
+
+.modal-loaded {
+    filter: blur(0);
+    opacity: 1;
+}
